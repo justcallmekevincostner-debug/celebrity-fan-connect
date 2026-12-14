@@ -37,3 +37,15 @@ Open `index.html` in a browser. Pages load Google Fonts over the internet; syste
 ## Not included
 
 There is no account system, member directory, direct messaging, live chat backend, database or payment processing. Do not collect payment details, bank credentials, card security codes, verification codes, or cryptocurrency wallet secrets.
+
+## Supabase admin setup (not yet activated)
+
+1. Create a Supabase project.
+2. In the Supabase SQL Editor, run `supabase/schema.sql`.
+3. Create your own administrator account under Authentication > Users. Keep public sign-ups disabled.
+4. Copy that account's user UUID and use the final INSERT example in the SQL file to add it to `public.admin_users`.
+5. Copy the project URL and anon/publishable key into `supabase-config.js`. These are browser-safe public project settings; never use the service_role or secret key in frontend code.
+6. In Authentication settings, configure the site URL and redirect URL for your GitHub Pages domain.
+7. Open `/admin.html` on the live site and sign in.
+
+The admin dashboard currently supports article drafts, publishing, editing and deletion, plus viewing fan submissions. The submission table has no public submission form wired up yet. Review Supabase RLS policies before enabling any public form. Keep administrator credentials private and do not share passwords or secret keys in chat.
